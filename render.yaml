@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: relic-of-the-clouds
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/status
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
