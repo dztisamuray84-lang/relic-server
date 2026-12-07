@@ -51,7 +51,7 @@ setTimeout(bye,14000); // trava de segurança (o vídeo dura ~9 s)
    Quais chaves sobem: SYNC / SKIP. Dados antigos só locais (antes da nuvem) sobem para a primeira conta que entrar neste aparelho. */
 (function(){
 'use strict';
-const HOST='https://relic-of-the-clouds.onrender.com';
+const HOST='https://relic-server.onrender.com';
 const NO_LOGIN=true; // true = jogo sem tela de login e sem nuvem (saves só no aparelho). Para voltar o login: false
 const SK='npv_cs',OWN='npv_cown';
 const SKIP=/^(npv_(pend|rr|new|mpc|reset_v2|ql|hd|mus|sfx|last_race|cs|cown)$|npv_mp_)/; // do aparelho/transitório: não vai para a nuvem
@@ -6129,8 +6129,8 @@ updGold();
  if(FIXW){const shW=f=>function(){const Q=6000,kx=Math.floor(ship.x/Q),ky=Math.floor(ship.y/Q),q=Math.floor((((ship.h%6.2832)+6.2832)%6.2832)/.7854),g=mb((Math.imul(kx,73856093)^Math.imul(ky,19349663)^Math.imul(q,83492791)^SEED)>>>0),R0=Math.random,ox=ship.x,oy=ship.y,oh=ship.h;
    Math.random=g;ship.x=(kx+.5)*Q;ship.y=(ky+.5)*Q;ship.h=(q+.5)*.7854;try{return f()}finally{Math.random=R0;ship.x=ox;ship.y=oy;ship.h=oh}};
   setTimeout(()=>{spawnAhead=shW(spawnAhead);spawnCastle=shW(spawnCastle);spawnFarol=shW(spawnFarol);spawnCatIsle=shW(spawnCatIsle)},0)}
- const MP_HOST_DEFAULT='https://relic-of-the-clouds.onrender.com', // ← coloque aqui o endereço público do seu servidor (ex.: 'https://meujogo.onrender.com'); preenchido, o campo de endereço some e todos os jogadores do APK usam esse servidor
-  mpDefHost=()=>MP_HOST_DEFAULT||(/^https?:/.test(location.protocol)&&(location.port==='8787'||(location.hostname.includes('.')&&!/androidplatform\.net$/.test(location.hostname)))?location.origin:'https://relic-of-the-clouds.onrender.com'),
+ const MP_HOST_DEFAULT='https://relic-server.onrender.com', // ← coloque aqui o endereço público do seu servidor (ex.: 'https://meujogo.onrender.com'); preenchido, o campo de endereço some e todos os jogadores do APK usam esse servidor
+  mpDefHost=()=>MP_HOST_DEFAULT||(/^https?:/.test(location.protocol)&&(location.port==='8787'||(location.hostname.includes('.')&&!/androidplatform\.net$/.test(location.hostname)))?location.origin:'https://relic-server.onrender.com'),
   mpNorm=h=>{h=String(h||'').trim().replace(/\/+$/,'');if(!h)h=mpDefHost();if(!h)return'';if(!/^https?:\/\//i.test(h))h=(/^(localhost|127\.|192\.168\.|10\.)/.test(h)?'http://':'https://')+h;try{h=new URL(h).origin}catch(e){}return h},
   mpGetHost=()=>{let h='';if(!MP_HOST_DEFAULT)try{h=localStorage.getItem('npv_mp_host')||''}catch(e){}return mpNorm(h)},
   mpMsg=t=>{$('mmsg').textContent=t};
@@ -6167,7 +6167,7 @@ updGold();
   setMode('saves');mm.querySelector('h3').textContent='Multijogador';MPU=null;MPK=null;MPV='';clearInterval(MPT);
   let last='';try{last=localStorage.getItem('npv_mp_last')||''}catch(e){}
   $('mslots').innerHTML='<div class="mpf"><label>Usuário<input id="mpu" name="usuario" maxlength="12" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Senha<input id="mpp" name="senha" type="password" maxlength="64" autocomplete="current-password"></label><label'+(MP_HOST_DEFAULT?' style="display:none"':'')+'>Endereço do servidor<input id="mph" name="host" autocapitalize="none" autocorrect="off" spellcheck="false"></label><button id="mpin" class="sbtn mpb">Entrar</button><button id="mpnew" class="sbtn mpb">Criar conta</button></div>';
-  $('mslots').insertAdjacentHTML('beforeend','<div style="margin-top:10px;text-align:center;font-size:20px;color:#e8f6ff;word-break:break-all">para jogar em um servidor use:<br><b>https://relic-of-the-clouds.onrender.com</b></div>');
+  $('mslots').insertAdjacentHTML('beforeend','<div style="margin-top:10px;text-align:center;font-size:20px;color:#e8f6ff;word-break:break-all">para jogar em um servidor use:<br><b>https://relic-server.onrender.com</b></div>');
   $('mpu').value=last;$('mph').value=mpGetHost();mpMsg(msg||'Entre na sua conta ou crie uma nova');
   $('mpin').onclick=()=>mpDo(false);$('mpnew').onclick=()=>mpDo(true);
   for(const id of['mpu','mpp','mph'])$(id).addEventListener('keyup',e=>{if(e.key==='Enter')mpDo(false)}); // keyup: o keydown é barrado enquanto o menu está aberto
@@ -16659,6 +16659,7 @@ try{syncWeapons()}catch(e){}
  for(const k in SPD){const d=SPD[k];IMW[k]=mkC(d,d.d,0,0);if(d.sh){IMW[k+'_sh']=d.sh.map(s=>mkC(d,s[2],s[0],s[1]))}}
  // índice de cada arma -> sprite
  const SPW={};
+ const WPN=window.SINEV.WPN; // WPN é local do bloco acima; o jogo a expõe em SINEV.WPN
  if(WPN.sob&&WPN.sob.ix>0)SPW[WPN.sob.ix]='sin_soberba';
  if(WPN.gul&&WPN.gul.ix>0)SPW[WPN.gul.ix]='sin_gula';
  if(WIX.sob>0)SPW[WIX.sob]='sin_orgulho';
